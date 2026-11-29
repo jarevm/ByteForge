@@ -4,7 +4,7 @@
 
 ## 1. Objective
 
-In this [exercise](https://usteng.github.io/ccsfen1l-courseware/lab/lab-02.html?classId=d855fed3-8024-42ae-915c-85822b7eb8c7) you build a supervised learning pipeline on a real, imbalanced public dataset and compare two classifiers fairly. The emphasis is not on squeezing out the highest score but on the habits that make results trustworthy: splitting before you look, fitting preprocessing on training data only, tuning on validation data, testing once, and choosing metrics that match the cost of errors. These habits reappear in every ML-based thesis and in the methodology chapter of your proposal.
+In this first [exercise](https://usteng.github.io/ccsfen1l-courseware/lab/lab-01.html) your team surveys the paradigms you will explore this term, sets up the shared repository and notebook environments that every later lab depends on, and starts the topic bank from which your thesis topic will come. The lab is ungraded but required: Labs 02 to 11 assume that the repository, environments, and topic bank exist.
 
 ## 2. Contributions
 
@@ -46,4 +46,4 @@ Any use of AI will be listed here, both model and purpose.
 ### Nepomuceno, Julliana P.
 | Date | Reflection |
 | --- | --- |
-| 11-11-202 |  --- |
+| 11-11-202 |  I learned how to run |
