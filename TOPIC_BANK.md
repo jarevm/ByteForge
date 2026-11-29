@@ -51,7 +51,7 @@ We add one entry after every lab (Labs 01 to 10) using the template from the Lab
 - **Closest existing work:** ESRI Business Analyst (location intelligence and market analysis), Google Maps Platform location analytics tools, Retail site-selection systems used by franchises such as Starbucks and McDonald's, Real estate market analysis platforms (e.g., Placer.ai, SiteZeus)
 - **Data needed:**  Historical sales and revenue data by location, Customer order and geographic location data, Business branch/store locations, Population density and demographic data, Competitor locations and density, Geographic coordinates (latitude/longitude), Traffic, accessibility, or footfall data (optional for better accuracy)
 - **Biggest risk:**  Acquiring accurate real-world sales and location data is difficult. The model's predictions can become unreliable if customer or demographic data is incomplete, outdated, or biased. Additionally, profitability depends on many factors beyond location, such as pricing, marketing, and local economic conditions.  
-- **Team interest:** 3/5 · **Feasibility:** 1/5
+- **Team interest:** 3/5 · **Feasibility:** 2/5
 ---
 
 ## Lab 02: Classical machine learning (Week 2)
