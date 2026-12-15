@@ -15,7 +15,7 @@ In this [exercise](https://usteng.github.io/ccsfen1l-courseware/lab/lab-02.html?
 ### Madanglog, John Rev D.
 | Date | Contribution |
 | --- | --- |
-| --- | --- |
+| 12-16-2026 | Supervised Learning Activity |
 ### Nepomuceno, Julliana P.
 | Date | Contribution |
 | --- | --- |
@@ -47,7 +47,7 @@ Any use of AI will be listed here, both model and purpose.
 ### Madanglog, John Rev D.
 | Date | Reflection |
 | --- | --- |
-| --- | --- |
+| 12-16-2026 | Supervised Learning Activity |
 ### Nepomuceno, Julliana P.
 | Date | Reflection |
 | --- | --- |
