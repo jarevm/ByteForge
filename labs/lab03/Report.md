@@ -15,7 +15,7 @@ In this exercise we fine-tuned a pretrained ResNet-18 on a small image dataset a
 ### Madanglog, John Rev D.
 | Date | Contribution |
 | --- | --- |
-| --- | --- |
+| 12-18-2026 | Ran the Lab 03 notebook in Colab (T4 GPU): converted the CIFAR-10 python files into train/val folders, built the data loaders, trained and timed both ResNet-18 models, plotted the learning curves, training time, computed macro F1, did the error analysis, and saved the fine-tuned weights |
 ### Nepomuceno, Julliana P.
 | Date | Contribution |
 | --- | --- |
@@ -42,6 +42,12 @@ In this exercise we fine-tuned a pretrained ResNet-18 on a small image dataset a
 | --- | --- | --- | --- |
 | Transfer learning (ResNet-18, layer4 + fc) | 0.778 | 0.776 | 206 s |
 | From scratch (ResNet-18) | 0.352 | 0.321 | 352 s |
+
+Madanglog run (10 classes, T4 GPU). model ran both on GPU
+| Model | Final validation accuracy | Validation macro F1 | Training time |
+| --- | --- | --- | --- |
+| Transfer learning | 0.792 | 0.787 | 58 s |
+| From scratch | 0.382 | 0.353 | 85 s |
 
 ![Learning curves for both models](learning_curves.png)
 
@@ -80,7 +86,7 @@ Summarize what the lab showed about our ideas in [`TOPIC_BANK.md`](../../TOPIC_B
 ### Madanglog, John Rev D.
 | Date | Reflection |
 | --- | --- |
-| --- | --- |
+| 12-18-2026 | 	The results from my tests made it clear that accuracy alone is not enough to evaluate a classifier. The transfer-learning model performed better across both validation accuracy and macro F1, but it still misclassified 125 out of 600 validation images. That means a good overall score does not guarantee that every class is being recognized reliably. I also noticed that the model trained from scratch was still improving by the final epoch, so eight epochs may not have been enough to measure its eventual performance. For the next run, I would train it longer and inspect per-class precision and recall, then compare the errors to see which categories are most often confused. |
 ### Nepomuceno, Julliana P.
 | Date | Reflection |
 | --- | --- |
