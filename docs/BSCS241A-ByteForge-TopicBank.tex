@@ -1,0 +1,263 @@
+% =============================================================================
+%  CCSFEN1L Software Engineering | Topic Bank Submission (3 thesis ideas)
+%  2nd Term, A.Y. 2026-2027                                     A4 paper
+%
+%  This file uses hyperref for clickable URLs and compiles with
+%  pdfLaTeX, XeLaTeX, or LuaLaTeX (Overleaf's default works).
+%
+%  HOW TO USE
+%  1. Fill in the team details in PART A below.
+%  2. Fill in the three topics in PART B, best idea first (Rank 1).
+%     Replace every \hint{...} with your own text (delete the \hint command).
+%  3. Mark compute options with \yes or \no. Set the two 1-5 scores in the
+%     last two braces of \begin{topic}: {interest}{feasibility}.
+%  4. Compile twice, so that the page count in the footer is correct.
+%  5. Submit the PDF, and commit this .tex file to docs/ in your repository.
+% =============================================================================
+\documentclass[a4paper,11pt]{article}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- A4 page layout
+% 210 mm x 297 mm, 25 mm side margins, 20 mm top margin
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\ifdefined\pdfpagewidth \pdfpagewidth=\paperwidth \pdfpageheight=\paperheight \fi
+\ifdefined\pagewidth \pagewidth=\paperwidth \pageheight=\paperheight \fi
+\setlength{\hoffset}{0pt}
+\setlength{\voffset}{0pt}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{\dimexpr 25mm - 1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 20mm - 1in\relax}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{245mm}
+\setlength{\footskip}{12mm}
+
+% ---------------------------------------------------------------- font
+% LaTeX's standard font, Computer Modern. For a sans-serif look instead,
+% remove the % at the start of the next line.
+% \renewcommand{\familydefault}{\sfdefault}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{6pt}
+\setlength{\fboxrule}{0.5pt}
+\renewcommand{\arraystretch}{1.35}
+
+% ---------------------------------------------------------------- helpers
+% Placeholder text, in italics. Replace \hint{...} with your answer.
+\newcommand{\hint}[1]{{\itshape #1}}
+% Check boxes: \yes is ticked, \no is empty
+\newcommand{\tickbox}[1]{{\setlength{\unitlength}{1pt}\raisebox{-0.5pt}{\begin{picture}(8,8)\put(0,0){\framebox(8,8){}}#1\end{picture}}}}
+\newcommand{\no}{\tickbox{}}
+\newcommand{\yes}{\tickbox{\put(0,0.3){\makebox(8,8){\footnotesize$\times$}}}}
+% Small heading inside boxes and tables
+\newcommand{\caps}[1]{\textbf{\footnotesize\MakeUppercase{#1}}}
+% A full-width box
+\newcommand{\fullbox}[1]{\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \setlength{\parskip}{3pt}#1}}}
+% One answer field: a label and a framed box
+\newcommand{\field}[2]{\par\vspace{5pt}\fullbox{\caps{#1}\par\vspace{1pt}#2}\par}
+% A line to write or sign on
+\newcommand{\writeline}[1]{\rule[-0.4ex]{#1}{0.4pt}}
+
+% ---------------------------------------------------------------- topic environment
+% \begin{topic}{rank}{working title}{source lab}{paradigm}{interest 1-5}{feasibility 1-5}
+\makeatletter
+\newenvironment{topic}[6]{%
+  \expandafter\gdef\csname tb@title@#1\endcsname{#2}%
+  \expandafter\gdef\csname tb@lab@#1\endcsname{#3}%
+  \expandafter\gdef\csname tb@int@#1\endcsname{#5}%
+  \expandafter\gdef\csname tb@fea@#1\endcsname{#6}%
+  \clearpage
+  \noindent\rule{\linewidth}{1.2pt}\par\vspace{2pt}
+  \noindent\caps{Topic #1 \textbar\ #3 \textbar\ #4}\hfill\fbox{\textbf{Rank #1}}\par\vspace{4pt}
+  {\Large\bfseries #2\par}\vspace{6pt}
+  Team interest: \textbf{#5}/5\quad\textbar\quad Feasibility: \textbf{#6}/5\par\vspace{2pt}
+  \noindent\rule{\linewidth}{0.4pt}\par
+}{\par}
+\newcommand{\topicfield}[2]{\csname tb@#1@#2\endcsname}
+
+% ---------------------------------------------------------------- footer with "Page X of Y"
+\def\ps@topicbank{%
+  \let\@oddhead\@empty \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize CCSFEN1L Software Engineering \textbar\ Topic Bank Submission
+    \textbar\ \TeamName\hfil Page \thepage\ of \pageref{tb@lastpage}}%
+  \let\@evenfoot\@oddfoot}
+\AtEndDocument{\label{tb@lastpage}}
+\makeatother
+\pagestyle{topicbank}
+
+% =============================================================================
+%  PART A | TEAM DETAILS (fill in)
+% =============================================================================
+\newcommand{\TeamName}{ByteForge}
+\newcommand{\Section}{BSCS241A}
+\newcommand{\Repository}{https://github.com/jarevm/ByteForge}
+\newcommand{\DateSubmitted}{December 19, 2026}
+\newcommand{\Adviser}{Not yet assigned}
+% Members: full name and role
+\newcommand{\MemberOne}{Cabrera, Edrei Ansel}   \newcommand{\RoleOne}{Project Lead / Scrum Master}
+\newcommand{\MemberTwo}{Madanglog, John Rev}   \newcommand{\RoleTwo}{Technical Lead}
+\newcommand{\MemberThree}{Nepumuceno, Julliana} \newcommand{\RoleThree}{Research Lead}
+\newcommand{\MemberFour}{Nepumuceno, Julliana}  \newcommand{\RoleFour}{QA and Data Lead}
+
+\begin{document}
+\thispagestyle{topicbank}
+
+% ---------------------------------------------------------------- title block
+\noindent\rule{\linewidth}{1.2pt}\par\vspace{4pt}
+\caps{CCSFEN1L Software Engineering \textbar\ 2nd Term, A.Y. 2026-2027}\par\vspace{6pt}
+{\LARGE\bfseries Topic Bank Submission\par}\vspace{4pt}
+{\large Three thesis ideas, ranked\par}\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+
+% ---------------------------------------------------------------- team details
+\noindent\begin{tabular}{@{}p{33mm}p{122mm}@{}}
+  \textbf{Team name}      & \TeamName \\
+  \textbf{Section}        & \Section \\
+  \textbf{Repository}     & \texttt{\Repository} \\
+  \textbf{Adviser}        & \Adviser \\
+  \textbf{Date submitted} & \DateSubmitted \\
+\end{tabular}
+
+\vspace{8pt}
+\noindent\begin{tabular}{@{}p{93mm}p{62mm}@{}}
+  \hline
+  \caps{Member} & \caps{Role} \\ \hline
+  \MemberOne   & \RoleOne \\
+  \MemberTwo   & \RoleTwo \\
+  \MemberThree & \RoleThree \\
+  \MemberFour  & \RoleFour \\ \hline
+\end{tabular}
+
+\vspace{12pt}
+\fullbox{\caps{Instructions}\par\small
+  \begin{enumerate}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item Choose your team's \textbf{three strongest ideas} from \texttt{TOPIC\_BANK.md} and rank them; Rank 1 is the topic you most want to propose.
+    \item Fill in every field for each topic, one page per topic. Write in plain, specific sentences, and replace all hint text in italics.
+    \item Cite at least \textbf{two sources} per topic in IEEE style for the closest existing work.
+    \item Score each topic from 1 to 5 for \textbf{team interest} and \textbf{feasibility} (data access, compute, and skills within one term).
+    \item Every member reviews the final version before submission (page \pageref{sec:signoff}).
+    \item Grading: 50 points for this submission and 50 points from the peer evaluation (see the rubric).
+  \end{enumerate}}
+
+% =============================================================================
+%  PART B | THE THREE TOPICS (fill in; best idea first)
+%  \begin{topic}{rank}{working title}{source lab}{paradigm}{interest}{feasibility}
+% =============================================================================
+
+% ------------------------------------------------------------------ TOPIC 1
+\begin{topic}{1}{Geospatial Small Business Profit Predictor}{Lab 01}{Classical machine learning}{4}{3}
+\footnotesize\setlength{\fboxsep}{3pt}
+
+\field{Idea (one sentence)}{We will build a two-stage tool that predicts a site's revenue from nearby anchors, competitor density, and demographics (Stage 1), then subtracts owner-entered costs to estimate profit (Stage 2), for Philippine small business owners, measured by MAE, RMSE, and R$^2$ on unseen areas.}
+
+\field{Problem it addresses}{Who has the problem: Philippine micro, small, and medium enterprise (MSME) owners choosing a shop site. What happens now: many pick a site by intuition, and MSMEs provide 66.97\% of national employment [3]. The gap: paid platforms use proprietary data, and open studies stop at suitability, not revenue or profit, with no check against ``empty'' areas that have no demand [1], [2].}
+
+\field{Closest existing work}{Tudor [1] built an open suitability workflow on a 1 km census grid and OpenStreetMap points of interest in Germany. Ting and Jie [2] classified retail sites with XGBoost at about 94\% accuracy. A JOIV study [4] matches candidate areas to successful benchmark sites when sales data is limited. Ours differs: we predict revenue by business type, add a profit step from owner costs, and pair low competition with demand anchors.
+  \begin{enumerate}\scriptsize\raggedright\setlength{\itemsep}{0pt}
+    \item[{[1]}] C. Tudor, ``A geospatial framework for retail suitability modelling and opportunity identification in Germany,'' \textit{ISPRS Int. J. Geo-Inf.}, vol. 14, no. 9, Art. no. 342, 2025, doi: 10.3390/ijgi14090342. [Online]. Available: \url{https://www.mdpi.com/2220-9964/14/9/342}
+    \item[{[2]}] C.-Y. Ting and M. Y. Jie, ``Location profiling for retail-site recommendation using machine learning approach,'' in \textit{Proc. Int. Conf. Comput., Inf. Technol. Intell. Comput. (CITIC 2022)}, Cyberjaya, Malaysia, Jul. 2022, pp. 48--67, doi: 10.2991/978-94-6463-094-7\_5. [Online]. Available: \url{https://www.atlantis-press.com/proceedings/citic-22/125980663}
+    \item[{[3]}] Department of Trade and Industry, ``2023 Philippine MSME statistics in brief.'' [Online]. Available: \url{https://dtiwebfiles.s3.ap-southeast-1.amazonaws.com/MSME\%20Resources/2023\%20Philippine\%20MSME\%20Statistics\%20in\%20Brief\_as\%20of\%2022\%20November\%202024.pdf}
+    \item[{[4]}] ``Optimizing retail recommendation via similarity measures and machine learning approach,'' \textit{JOIV: Int. J. Inform. Vis.}, vol. 8, no. 3, pp. 1192--1202, 2024, doi: 10.62527/joiv.8.3.2360. [Online]. Available: \url{https://joiv.org/index.php/joiv/article/view/2360}
+  \end{enumerate}}
+
+\field{Data needed}{Source: OpenStreetMap points of interest, competitors, and roads; PSA barangay population and age data; revenue labels from partner shop sales, else shop density or review counts as proxies. Size: one municipality. License: OpenStreetMap is ODbL; PSA terms to be confirmed. Access: osmnx, PSA tables, owner input.}
+
+\field{Compute needed}{\yes~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  Details: scikit-learn, GeoPandas, osmnx, and SHAP on a laptop CPU; no GPU.}
+
+\field{Biggest risk}{Real sales and profit records are scarce or biased, so Stage 1 may learn where shops are, not where they succeed. We reduce this with spatial cross-validation, SHAP, and stated cost assumptions.}
+
+\field{Explanation of our work}{In Lab 01 we scored this idea 4/5 for interest and 3/5 for feasibility; no model is trained yet. Most spatial ML papers predict demand or suitability, not profit, so we split the work into revenue prediction (Stage 1) and profit estimation from owner costs (Stage 2), using a Random Forest Regressor. Cabrera (Project Lead) kept the bank, Madanglog (Technical Lead) proposed the model, and Nepumuceno (Research Lead) found sources.}
+\end{topic}
+
+% ------------------------------------------------------------------ TOPIC 2
+\begin{topic}{2}{Automated Building Structure Classification}{Lab 01}{Deep learning and computer vision}{3}{1}
+\footnotesize\setlength{\fboxsep}{3pt}
+
+\field{Idea (one sentence)}{We will train and evaluate a deep learning classifier that labels buildings as industrial, commercial, or residential from aerial or satellite images, street-level photos, or both, for municipal zoning and exposure mapping, measured by precision, recall, and macro F1-score.}
+
+\field{Problem it addresses}{Who has the problem: municipal planning offices, zoning officers, GIS analysts, and disaster-risk teams that keep building inventories. What happens now: zoning checks and land-use updates are done by hand, so they are slow, costly, and quickly out of date. The gap: current workflows use infrequent parcel records or coarse remote sensing that misses fa\c{c}ade cues, and single-view models confuse similar roofs or lose buildings behind trees and vehicles.}
+
+\field{Closest existing work}{Hoffmann et al.\ [1] fuse overhead patches with street-level images in one deep model to classify building function, with gains over single-view baselines. Kang et al.\ [2] classify buildings from geo-tagged street-view fa\c{c}ades linked to footprints, showing that fa\c{c}ade cues separate classes that look alike from above. Ours differs: we assume neither full street-view coverage nor a multi-stream fusion setup. We use three classes on a Colab-sized backbone and audit failures from mixed-use buildings and occlusion.
+  \begin{enumerate}\footnotesize\setlength{\itemsep}{0pt}
+    \item[{[1]}] E. J. Hoffmann, Y. Wang, M. Werner, J. Kang, and X. X. Zhu, ``Model fusion for building type classification from aerial and street view images,'' \textit{Remote Sens.}, vol. 11, no. 11, Art. no. 1259, 2019, doi: 10.3390/rs11111259.
+    \item[{[2]}] J. Kang, M. K\"{o}rner, Y. Wang, H. Taubenb\"{o}ck, and X. X. Zhu, ``Building instance classification using street view images,'' \textit{ISPRS J. Photogramm. Remote Sens.}, vol. 145, pp. 44--59, 2018, doi: 10.1016/j.isprsjprs.2018.02.006.
+  \end{enumerate}}
+
+\field{Data needed}{Source: georeferenced overhead or satellite tiles and street-level photos, paired with municipal zoning maps, OpenStreetMap (OSM) tags, QGIS layers, or field checks. Size: about 1,500 to 3,000 labeled buildings, balanced across the three classes. License: checked per provider; OSM is ODbL and needs attribution, and some map APIs restrict scraping. Access: export polygon centroids in QGIS, crop aligned tiles, and spot-check labels by hand.}
+
+\field{Compute needed}{\yes~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  Details: a Colab T4 GPU for fine-tuning a vision backbone (about 1 to 3 hours), and a laptop for QGIS tiling, CRS alignment, and inference.}
+
+\field{Biggest risk}{Mixed-use buildings, such as shophouses with retail below and homes above, and roofs or fa\c{c}ades hidden in dense areas. A hard label forces one class onto an ambiguous building, so label noise can pull macro F1 down. We would add a mixed-use class or narrow the study area.}
+
+\field{Explanation of our work}{This idea grew out of our computer vision and data-pipeline practice, and someone outside our field also suggested it. We scoped it as footprint and label extraction paired with a transfer-learning image classifier that could ship as a zoning plugin. We flagged CRS and image alignment, label scarcity, and mixed-use ambiguity as the main blockers, which is why feasibility is 1/5 and this is not our top proposal.}
+\end{topic}
+
+% ------------------------------------------------------------------ TOPIC 3
+\begin{topic}{3}{Philippine Political Fake News Detector}{Lab 08}{Natural language processing}{3}{4}
+\footnotesize\setlength{\fboxsep}{3pt}
+
+\field{Idea (one sentence)}{We will build and evaluate a Taglish classifier that flags false political news headlines on social media for Philippine fact-checkers and everyday users, measured by precision, recall, and macro F1-score.}
+
+\field{Problem it addresses}{Who has the problem: Filipino social media users, fact-checkers such as VERA Files, Rappler Fact Check, and Tsek.ph, and journalists. What happens now: disinformation spreads faster than manual fact-checking, mostly as short headlines and memes in Taglish, a mix of Filipino and English with slang and nicknames for politicians. The gap: most detectors are trained on English and miss code-switching, and local studies use formal Tagalog articles or sentiment and topic modeling, not informal Taglish claims.}
+
+\field{Closest existing work}{Cruz, Tan, and Cheng [1] released the Fake News Filipino benchmark and showed that transfer learning with ULMFiT and BERT beats traditional baselines on Tagalog fake news. Jamen and Reyes [2] used LDA topic modeling and sentiment cues with classical machine learning on a Philippine news corpus. Ours differs: we target Taglish political headlines and compare TF-IDF with logistic regression or a linear SVM against a fine-tuned multilingual transformer, both small enough for Colab.
+  \begin{enumerate}\footnotesize\setlength{\itemsep}{0pt}
+    \item[{[1]}] J. C. B. Cruz, J. A. Tan, and C. Cheng, ``Localization of fake news detection via multitask transfer learning,'' in \textit{Proc. 12th Lang. Resour. Eval. Conf. (LREC)}, Marseille, France, May 2020, pp. 2596--2604. [Online]. Available: \texttt{https://aclanthology.org/}\allowbreak\texttt{2020.lrec-1.316/}
+    \item[{[2]}] R. J. B. Jamen and R. C. Reyes, ``Fake news detection in Philippine news corpus using LDA and sentiment analysis with machine learning,'' in \textit{Proc. 41st Samahang Pisika ng Pilipinas Phys. Conf.}, Philippines, 2023, Art. no. SPP-2023-PB-40. [Online]. Available: \texttt{https://proceedings.spp-online.org/}\allowbreak\texttt{article/view/SPP-2023-PB-40}
+  \end{enumerate}}
+
+\field{Data needed}{Source: Fake News Filipino data (\texttt{https://github.com/}\allowbreak\texttt{jcblaisecruz02/Tagalog-fake-news}) plus fact-checked claims we collect. Size: 3,000 to 6,000 samples, split evenly between fake and credible. License: checked per source, and claims are collected only where a site's terms allow it. Access: download from Hugging Face or GitHub and add our claims as a CSV.}
+
+\field{Compute needed}{\yes~Google Colab \quad \no~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  Details: a Colab T4 GPU with checkpoints on Google Drive. TF-IDF baselines run in under 5 minutes on CPU. Fine-tuning a multilingual model such as xlm-roberta-base for 3 to 5 epochs takes about 15 to 45 minutes.}
+
+\field{Biggest risk}{Concept drift: the model may not generalize to unseen political stories because disinformation keeps changing through memes, sarcasm, nicknames, and code-switching. Training on earlier cycles such as 2016 or 2022 may teach it specific names and slogans, so scores look high and new claims fail.}
+
+\field{Explanation of our work}{We started by learning how an NLP classifier turns text into features. Using Python, Colab, and Git with GitHub, we cleaned sample Tagalog and English text and compared TF-IDF vectors with context-based embeddings. English preprocessing stripped context from Taglish, and class imbalance distorted accuracy, so we use precision, recall, and macro F1-score. That led to this idea.}
+\end{topic}
+
+% =============================================================================
+%  PART C | SUMMARY AND SIGN-OFF (the table fills itself from Part B)
+% =============================================================================
+\clearpage
+{\Large\bfseries Ranking Summary\par}\vspace{8pt}
+\noindent\begin{tabular}{@{}c p{58mm} l c c c@{}}
+  \hline
+  \caps{Rank} & \caps{Working title} & \caps{From} & \caps{Interest} & \caps{Feasibility} & \caps{Total} \\ \hline
+  1 & \topicfield{title}{1} & \topicfield{lab}{1} & \topicfield{int}{1} & \topicfield{fea}{1} & \the\numexpr\topicfield{int}{1}+\topicfield{fea}{1}\relax \\
+  2 & \topicfield{title}{2} & \topicfield{lab}{2} & \topicfield{int}{2} & \topicfield{fea}{2} & \the\numexpr\topicfield{int}{2}+\topicfield{fea}{2}\relax \\
+  3 & \topicfield{title}{3} & \topicfield{lab}{3} & \topicfield{int}{3} & \topicfield{fea}{3} & \the\numexpr\topicfield{int}{3}+\topicfield{fea}{3}\relax \\
+  \hline
+\end{tabular}
+
+\vspace{10pt}
+\field{Why Rank 1 is our first choice}{The profit predictor can be built from open data on a laptop with no GPU, so it fits one term. Splitting revenue prediction (Stage 1) from profit estimation (Stage 2) keeps our claims defensible when real profit records are scarce. Our team already has a technical lead who proposed the model and a research lead who gathered the related studies. If we cannot get partner sales data or proxy labels that reflect shop success and not just where shops already stand, we would move to the next-ranked topic.}
+
+\vspace{14pt}
+{\large\bfseries Team Sign-off\par}\label{sec:signoff}\vspace{4pt}
+We confirm that every member has read this submission, that the ideas are our own, and that every source we used is cited.\par\vspace{10pt}
+{\renewcommand{\arraystretch}{2.4}%
+\noindent\begin{tabular}{@{}p{72mm}p{48mm}p{30mm}@{}}
+  \caps{Member} & \caps{Signature} & \caps{Date} \\ \hline
+  \MemberOne   & \underline{\makebox[45mm][l]{\textit{Edrei Ansel Cabrera}}} & \underline{\makebox[28mm][l]{Dec. 19, 2026}} \\
+  \MemberTwo   & \underline{\makebox[45mm][l]{\textit{Madanglog, John Rev}}} & \underline{\makebox[28mm][l]{Dec. 19, 2026}} \\
+  \MemberThree & \underline{\makebox[45mm][l]{\textit{Nepomuceno, Julliana}}} & \underline{\makebox[28mm][l]{Dec. 19, 2026}} \\
+  \MemberFour  & \underline{\makebox[45mm][l]{\textit{Nepomuceno, Julliana}}} & \underline{\makebox[28mm][l]{Dec. 19, 2026}} \\
+\end{tabular}}
+
+\vspace{16pt}
+\fullbox{\caps{For the instructor}\par\vspace{4pt}
+  Decision:\quad \no~Approved as ranked \quad \no~Approved, use Rank \writeline{8mm} \quad \no~Revise and resubmit\par\vspace{10pt}
+  Remarks:\par\vspace{12pt}
+  \writeline{\linewidth}\par\vspace{12pt}
+  \writeline{\linewidth}\par\vspace{14pt}
+  Signature \writeline{60mm}\hfill Date \writeline{35mm}}
+
+\end{document}
