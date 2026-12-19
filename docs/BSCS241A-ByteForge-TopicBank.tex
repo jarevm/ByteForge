@@ -2,8 +2,8 @@
 %  CCSFEN1L Software Engineering | Topic Bank Submission (3 thesis ideas)
 %  2nd Term, A.Y. 2026-2027                                     A4 paper
 %
-%  This file uses no packages: it compiles with plain LaTeX on any
-%  installation (pdfLaTeX, XeLaTeX, or LuaLaTeX; Overleaf's default works).
+%  This file uses hyperref for clickable URLs and compiles with
+%  pdfLaTeX, XeLaTeX, or LuaLaTeX (Overleaf's default works).
 %
 %  HOW TO USE
 %  1. Fill in the team details in PART A below.
@@ -15,6 +15,7 @@
 %  5. Submit the PDF, and commit this .tex file to docs/ in your repository.
 % =============================================================================
 \documentclass[a4paper,11pt]{article}
+\usepackage[hidelinks]{hyperref}
 
 % ---------------------------------------------------------------- A4 page layout
 % 210 mm x 297 mm, 25 mm side margins, 20 mm top margin
@@ -158,10 +159,10 @@
 
 \field{Closest existing work}{Tudor [1] built an open suitability workflow on a 1 km census grid and OpenStreetMap points of interest in Germany. Ting and Jie [2] classified retail sites with XGBoost at about 94\% accuracy. A JOIV study [4] matches candidate areas to successful benchmark sites when sales data is limited. Ours differs: we predict revenue by business type, add a profit step from owner costs, and pair low competition with demand anchors.
   \begin{enumerate}\scriptsize\raggedright\setlength{\itemsep}{0pt}
-    \item[{[1]}] C. Tudor, ``A geospatial framework for retail suitability modelling and opportunity identification in Germany,'' \textit{ISPRS Int. J. Geo-Inf.}, vol. 14, no. 9, Art. no. 342, 2025, doi: 10.3390/ijgi14090342. [Online]. Available: \texttt{https://www.mdpi.com/}\allowbreak\texttt{2220-9964/14/9/342}
-    \item[{[2]}] C.-Y. Ting and M. Y. Jie, ``Location profiling for retail-site recommendation using machine learning approach,'' in \textit{Proc. Int. Conf. Comput., Inf. Technol. Intell. Comput. (CITIC 2022)}, Cyberjaya, Malaysia, Jul. 2022, pp. 48--67, doi: 10.2991/978-94-6463-094-7\_5. [Online]. Available: \texttt{https://www.atlantis-press.com/}\allowbreak\texttt{proceedings/citic-22/125980663}
-    \item[{[3]}] Department of Trade and Industry, ``2023 Philippine MSME statistics in brief.'' [Online]. Available: \texttt{https://dtiwebfiles.s3.ap-southeast-1.amazonaws.com/}\allowbreak\texttt{MSME+Resources/}\allowbreak\texttt{2023+Philippine+MSME+Statistics+in+Brief\_as+of+22+November+2024.pdf}
-    \item[{[4]}] ``Optimizing retail recommendation via similarity measures and machine learning approach,'' \textit{JOIV: Int. J. Inform. Vis.}, vol. 8, no. 3, pp. 1192--1202, 2024, doi: 10.62527/joiv.8.3.2360. [Online]. Available: \texttt{https://joiv.org/}\allowbreak\texttt{index.php/joiv/article/view/2360}
+    \item[{[1]}] C. Tudor, ``A geospatial framework for retail suitability modelling and opportunity identification in Germany,'' \textit{ISPRS Int. J. Geo-Inf.}, vol. 14, no. 9, Art. no. 342, 2025, doi: 10.3390/ijgi14090342. [Online]. Available: \url{https://www.mdpi.com/2220-9964/14/9/342}
+    \item[{[2]}] C.-Y. Ting and M. Y. Jie, ``Location profiling for retail-site recommendation using machine learning approach,'' in \textit{Proc. Int. Conf. Comput., Inf. Technol. Intell. Comput. (CITIC 2022)}, Cyberjaya, Malaysia, Jul. 2022, pp. 48--67, doi: 10.2991/978-94-6463-094-7\_5. [Online]. Available: \url{https://www.atlantis-press.com/proceedings/citic-22/125980663}
+    \item[{[3]}] Department of Trade and Industry, ``2023 Philippine MSME statistics in brief.'' [Online]. Available: \url{https://dtiwebfiles.s3.ap-southeast-1.amazonaws.com/MSME\%20Resources/2023\%20Philippine\%20MSME\%20Statistics\%20in\%20Brief\_as\%20of\%2022\%20November\%202024.pdf}
+    \item[{[4]}] ``Optimizing retail recommendation via similarity measures and machine learning approach,'' \textit{JOIV: Int. J. Inform. Vis.}, vol. 8, no. 3, pp. 1192--1202, 2024, doi: 10.62527/joiv.8.3.2360. [Online]. Available: \url{https://joiv.org/index.php/joiv/article/view/2360}
   \end{enumerate}}
 
 \field{Data needed}{Source: OpenStreetMap points of interest, competitors, and roads; PSA barangay population and age data; revenue labels from partner shop sales, else shop density or review counts as proxies. Size: one municipality. License: OpenStreetMap is ODbL; PSA terms to be confirmed. Access: osmnx, PSA tables, owner input.}
